@@ -2,98 +2,144 @@ import Link from "next/link"
 import Image from "next/image"
 import MediumArticles from "@/components/medium-articles"
 import ScrubNumber from "@/components/scrub-number"
-import DrawPad from "@/components/draw-pad"
-import ThemeToggle from "@/components/theme-toggle"
+import HomeDock, { type DockPanel } from "@/components/home-dock"
+import ContributionMap from "@/components/contribution-map"
+import Career from "@/components/career"
+import Workouts from "@/components/workouts"
+import { ICONS } from "@/components/icons"
+import { getWorkouts } from "@/lib/hevy"
+import { getContributions } from "@/lib/github"
+import { CALL_URL } from "@/lib/site"
 
-export default function Home() {
-  return (
-    <main>
-      <div className="top">
-        <Image src="/avatar.jpeg" alt="" width={44} height={44} suppressHydrationWarning />
-        <div>
-          <b>Rahul Kulkarni</b>
-          <span>Builder</span>
-        </div>
-        <ThemeToggle />
-      </div>
+export const dynamic = "force-static"
 
-      <p>I love solving problems and building things.</p>
+interface Showcase {
+  name: string
+  href: string
+  blurb: string
+  shot: string
+  width: number
+  height: number
+  wide?: boolean
+}
 
-      <ScrubNumber />
+const SHOWCASE: Showcase[] = [
+  { name: "Zokie", href: "https://zokie.dev", blurb: "A light agent IDE for macOS. Agents write the code, you review the diff.", shot: "/shots/zokie.jpg", width: 1280, height: 800, wide: true },
+  { name: "God Skills", href: "/god-skills/", blurb: "Seven Claude Code skills that behave like one company, and learn from every run.", shot: "/shots/god-skills.jpg", width: 1280, height: 721 },
+  { name: "SaffronStays App", href: "https://www.saffronstays.com/app", blurb: "SaffronStays, now mobile: 10× better experiences, everywhere.", shot: "/shots/saffronstays-app.jpg", width: 960, height: 600 },
+  { name: "HireDM", href: "https://hiredm.com", blurb: "Hiring simplified for founders and startups.", shot: "/shots/hiredm.jpg", width: 1280, height: 800 },
+  { name: "ownspce.com", href: "https://ownspce.com", blurb: "A productivity ecosystem for solos and small teams.", shot: "/shots/ownspce.jpg", width: 1280, height: 800 },
+]
 
-      <p>
-        I am <del>happiest</del> <sup className="e">edit</sup>
-        <ins>second happiest</ins> when designing and coding. Happiest when spending time with my{" "}
-        <del>girlfriend</del> <sup className="e">edit 2</sup>
-        <ins>wife</ins>, of course.
-      </p>
+const SOCIAL = [
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/merahulkulkarni" },
+  { id: "x", label: "X", href: "https://twitter.com/xhanthis" },
+  { id: "github", label: "GitHub", href: "https://github.com/xhanthis" },
+  { id: "medium", label: "Medium", href: "https://medium.com/@xhanthis" },
+]
 
-      <h2>Draw something</h2>
-      <DrawPad />
+const external = { target: "_blank", rel: "noopener noreferrer" } as const
 
-      <h2>Building</h2>
-      <ul className="b">
-        <li>
-          <Link href="/god-skills/">God Skills</Link>
-          <span className="s">Seven Claude Code skills that behave like one company, and learn from every run.</span>
-        </li>
-        <li>
-          <Link href="https://www.saffronstays.com/app" target="_blank" rel="noopener noreferrer">
-            SaffronStays App
-          </Link>
-          <span className="s">SaffronStays, now mobile — 10× better experiences, everywhere.</span>
-        </li>
-        <li>
-          <Link href="https://host.saffronstays.com/insights-app" target="_blank" rel="noopener noreferrer">
-            Insights Studio
-          </Link>
-          <span className="s">Internal analytics for SaffronStays — 100+ metrics, tracked in realtime.</span>
-        </li>
-        <li>
-          <span className="n">Staff App</span>
-          <span className="s">The internal day-to-day app for everyone at SaffronStays.</span>
-        </li>
-        <li>
-          <Link href="https://ownspce.com" target="_blank" rel="noopener noreferrer">
-            ownspce.com
-          </Link>
-          <span className="s">A productivity ecosystem for solos and small teams.</span>
-        </li>
-        <li>
-          <Link href="https://hiredm.com" target="_blank" rel="noopener noreferrer">
-            HireDM
-          </Link>
-          <span className="s">Hiring simplified for founders &amp; startups.</span>
-        </li>
-      </ul>
+/**
+ * Home page: four panels (home, building, work, health) switched from an icon dock at the bottom of the
+ * screen. Home carries the intro, socials, latest writing and a plain "book a call" line at the bottom;
+ * Building shows the products plus the GitHub contribution map; Work is the full resume; Health is the
+ * three-month gym chart and every Hevy session. Hevy and GitHub data load at build time and the deploy workflow rebuilds daily.
+ */
+export default async function Home() {
+  const [workouts, contributions] = await Promise.all([getWorkouts(), getContributions()])
+  const builtAt = Date.now()
 
-      <h2>Writing</h2>
-      <MediumArticles showLatest={3} />
-      <p style={{ marginTop: "0.7em" }}>
-        <Link href="https://medium.com/@xhanthis" target="_blank" rel="noopener noreferrer" style={{ color: "var(--muted)" }}>
-          more on Medium
-        </Link>
-      </p>
+  const panels: DockPanel[] = [
+    {
+      id: "home",
+      label: "Home",
+      content: (
+        <>
+          <p className="lead">I love solving problems and building things.</p>
+          <ScrubNumber />
+          <p>
+            I am <del>happiest</del> <sup className="e">edit</sup>
+            <ins>second happiest</ins> when designing and coding. Happiest when spending time with my{" "}
+            <del>girlfriend</del> <sup className="e">edit 2</sup>
+            <ins>wife</ins>, of course.
+          </p>
+          <div className="social">
+            {SOCIAL.map((link) => (
+              <Link key={link.id} href={link.href} {...external} aria-label={link.label} title={link.label}>
+                {ICONS[link.id]}
+              </Link>
+            ))}
+          </div>
+          <h2>Writing</h2>
+          <div className="writing">
+            <MediumArticles showLatest={3} />
+          </div>
+          <p className="more">
+            <Link href="https://medium.com/@xhanthis" {...external}>
+              More on Medium
+            </Link>
+          </p>
+          <p className="call-line">
+            Want to talk?{" "}
+            <Link href={CALL_URL} {...external}>
+              Book a call
+            </Link>
+            .
+          </p>
+          <footer>
+            <span>Rahul Kulkarni · 2026</span>
+            <Link href="https://github.com/xhanthis/xhanthis.github.io" {...external}>
+              source
+            </Link>
+          </footer>
+        </>
+      ),
+    },
+    {
+      id: "building",
+      label: "Building",
+      content: (
+        <>
+          <div className="shots">
+            {SHOWCASE.map((project) => (
+              <Link
+                key={project.name}
+                href={project.href}
+                className={project.wide ? "shot wide" : "shot"}
+                {...(project.href.startsWith("http") ? external : {})}
+              >
+                <span className="pic">
+                  <Image src={project.shot} alt={`${project.name} screenshot`} width={project.width} height={project.height} />
+                </span>
+                <b>{project.name}</b>
+                <span className="s">{project.blurb}</span>
+              </Link>
+            ))}
+          </div>
+          <p className="more">
+            Also inside SaffronStays:{" "}
+            <Link href="https://host.saffronstays.com/insights-app" {...external}>
+              Insights Studio
+            </Link>{" "}
+            (100+ metrics, tracked in realtime) and the Staff App.
+          </p>
+          <h2>On GitHub</h2>
+          <ContributionMap contributions={contributions} />
+        </>
+      ),
+    },
+    {
+      id: "work",
+      label: "Work",
+      content: <Career />,
+    },
+    {
+      id: "health",
+      label: "Health",
+      content: <Workouts workouts={workouts} builtAt={builtAt} />,
+    },
+  ]
 
-      <h2>Elsewhere</h2>
-      <div className="row">
-        <Link href="https://www.linkedin.com/in/merahulkulkarni" target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </Link>
-        <Link href="https://twitter.com/xhanthis" target="_blank" rel="noopener noreferrer">
-          X
-        </Link>
-        <Link href="https://calendar.app.google/MTFKVZnChMqd8wiv7" target="_blank" rel="noopener noreferrer" className="call">
-          Book a call<span className="free">it&rsquo;s free</span>
-        </Link>
-      </div>
-
-      <footer>
-        <span>Rahul Kulkarni · 2026</span>
-        <Link href="https://github.com/xhanthis/xhanthis.github.io" target="_blank" rel="noopener noreferrer">
-          source
-        </Link>
-      </footer>
-    </main>
-  )
+  return <HomeDock panels={panels} />
 }

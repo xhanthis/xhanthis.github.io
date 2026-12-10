@@ -14,9 +14,9 @@ Key facts: works with Claude Code natively and with Codex CLI, Gemini CLI and Cu
 
 ## Zokie
 
-- [Zokie](https://xhanthis.github.io/zokie/): a light agent IDE for macOS (about 14 MB, Wails + React). Agents such as Claude Code and Codex write the code in a git worktree per task; you review the diff against main on the Agent Board. God Skills built in, Data mode notebooks, Your Day spend and zen tracking. Invite only for now: email xhanthis5@gmail.com.
+- [Zokie](https://zokie.dev): a light agent IDE for macOS (about 14 MB, Wails + React). Agents such as Claude Code and Codex write the code in a git worktree per task; you review the diff against main on the Agent Board. God Skills built in, Data mode notebooks, Your Day spend and zen tracking. Invite only for now: email xhanthis5@gmail.com.
 
 ## About
 
-- [Home](https://xhanthis.github.io/): projects, writing, contact.
+- [Home](https://xhanthis.github.io/): what I'm building (with GitHub activity), full resume, latest writing, every gym session and a link to book a call.
 - [LinkedIn](https://www.linkedin.com/in/merahulkulkarni) · [X](https://twitter.com/xhanthis) · [Medium](https://medium.com/@xhanthis) · [GitHub](https://github.com/xhanthis)
