@@ -56,14 +56,15 @@ export default async function Home() {
       label: "Home",
       content: (
         <>
-          <p className="lead">I love solving problems and building things.</p>
-          <ScrubNumber />
-          <p>
-            I am <del>happiest</del> <sup className="e">edit</sup>
-            <ins>second happiest</ins> when designing and coding. Happiest when spending time with my{" "}
-            <del>girlfriend</del> <sup className="e">edit 2</sup>
-            <ins>wife</ins>, of course.
+          <div className="hero">
+            <p className="hero-kicker">Product, engineering, ML</p>
+            <h1 className="hero-title">Product manager who codes, and builds with ML</h1>
+            <p className="hero-sub">I take products from a rough idea to shipped — the spec, the code and the model behind it</p>
+          </div>
+          <p className="greet">
+            Hi, I am <b>Rahul</b>
           </p>
+          <ScrubNumber />
           <div className="social">
             {SOCIAL.map((link) => (
               <Link key={link.id} href={link.href} {...external} aria-label={link.label} title={link.label}>

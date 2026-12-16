@@ -464,8 +464,8 @@ ul.skills li .d {
 
 /* home: one panel at a time, picked from the dock */
 main.home {
-  max-width: 640px;
-  padding: 8vh 24px calc(140px + env(safe-area-inset-bottom));
+  max-width: 680px;
+  padding: calc(96px + env(safe-area-inset-top)) 24px 80px;
 }
 .panel {
   animation: panel-in 0.22s ease;
@@ -480,6 +480,47 @@ main.home {
   font-size: 22px;
   line-height: 1.4;
   letter-spacing: -0.01em;
+}
+.hero {
+  padding: 40px 32px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--box);
+  margin-bottom: 24px;
+}
+.hero-kicker {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 5vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+.hero-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 34em;
+}
+.greet {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.greet b {
+  font-weight: 600;
+}
+main.home h2 {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin: 2.6em 0 0.7em;
 }
 .social {
   display: flex;
@@ -632,7 +673,7 @@ main.home {
 .dock {
   position: fixed;
   left: 50%;
-  bottom: calc(18px + env(safe-area-inset-bottom));
+  top: calc(18px + env(safe-area-inset-top));
   transform: translateX(-50%);
   z-index: 10;
   display: flex;
@@ -688,7 +729,7 @@ main.home {
 .dock a[data-label]::after {
   content: attr(data-label);
   position: absolute;
-  bottom: calc(100% + 12px);
+  top: calc(100% + 12px);
   left: 50%;
   transform: translate(-50%, 4px);
   padding: 4px 9px;
@@ -715,7 +756,10 @@ main.home {
 
 @media (max-width: 560px) {
   main.home {
-    padding-top: 6vh;
+    padding-top: calc(84px + env(safe-area-inset-top));
+  }
+  .hero {
+    padding: 32px 24px;
   }
   .lead {
     font-size: 19px;
